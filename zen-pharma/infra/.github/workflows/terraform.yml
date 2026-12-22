@@ -8,13 +8,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'envs/dev/**'
-      - 'modules/**'
+      - 'zen-pharma/infra/envs/dev/**'
+      - 'zen-pharma/infra/modules/**'
   pull_request:
     branches: [main]
     paths:
-      - 'envs/dev/**'
-      - 'modules/**'
+      - 'zen-pharma/infra/envs/dev/**'
+      - 'zen-pharma/infra/modules/**'
   workflow_dispatch:
     inputs:
       action:
@@ -47,7 +47,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: envs/dev
+        working-directory: zen-pharma/infra/envs/dev
 
     steps:
       - uses: actions/checkout@v5
@@ -102,7 +102,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: tfplan
-          path: envs/dev/tfplan
+          path: zen-pharma/infra/envs/dev/tfplan
           retention-days: 1
 
   # ── Apply ─────────────────────────────────────────────────────────────────
@@ -116,7 +116,7 @@ jobs:
     environment: dev   # ← pauses here and waits for manual approval
     defaults:
       run:
-        working-directory: envs/dev
+        working-directory: zen-pharma/infra/envs/dev
 
     steps:
       - uses: actions/checkout@v5
@@ -140,7 +140,7 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           name: tfplan
-          path: envs/dev
+          path: zen-pharma/infra/envs/dev
 
       - name: Terraform Apply
         run: |
@@ -165,7 +165,7 @@ jobs:
     environment: dev   # ← approval gate for destroy too
     defaults:
       run:
-        working-directory: envs/dev
+        working-directory: zen-pharma/infra/envs/dev
 
     steps:
       - uses: actions/checkout@v5
